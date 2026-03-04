@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<pnml>
+  <net id="n1" type="http://www.pnml.org/version-2009/grammar/ptnet">
+    <name><text>tiny_deadlock</text></name>
+
+    <place id="p0">
+      <name><text>p0</text></name>
+      <initialMarking><text>1</text></initialMarking>
+    </place>
+    <place id="p1">
+      <name><text>p1</text></name>
+      <initialMarking><text>0</text></initialMarking>
+    </place>
+
+    <transition id="t1">
+      <name><text>t1_move_p0_to_p1</text></name>
+    </transition>
+    <transition id="t2">
+      <name><text>t2_consume_p1_to_nowhere</text></name>
+    </transition>
+
+    <!-- p0 -> t1 -> p1 -->
+    <arc id="a1" source="p0" target="t1"><inscription><text>1</text></inscription></arc>
+    <arc id="a2" source="t1" target="p1"><inscription><text>1</text></inscription></arc>
+
+    <!-- p1 -> t2 (sink) -->
+    <arc id="a3" source="p1" target="t2"><inscription><text>1</text></inscription></arc>
+    <!-- t2 has no outputs: consumes token and reaches dead marking (0,0) -->
+  </net>
+</pnml>

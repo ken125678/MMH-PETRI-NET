@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<pnml>
+  <net id="n2" type="http://www.pnml.org/version-2009/grammar/ptnet">
+    <name><text>tiny_nondead</text></name>
+
+    <place id="p0">
+      <name><text>p0</text></name>
+      <initialMarking><text>1</text></initialMarking>
+    </place>
+    <place id="p1">
+      <name><text>p1</text></name>
+      <initialMarking><text>0</text></initialMarking>
+    </place>
+
+    <transition id="t1"><name><text>p0_to_p1</text></name></transition>
+    <transition id="t2"><name><text>p1_to_p0</text></name></transition>
+
+    <!-- swap token back and forth -->
+    <arc id="a1" source="p0" target="t1"><inscription><text>1</text></inscription></arc>
+    <arc id="a2" source="t1" target="p1"><inscription><text>1</text></inscription></arc>
+
+    <arc id="a3" source="p1" target="t2"><inscription><text>1</text></inscription></arc>
+    <arc id="a4" source="t2" target="p0"><inscription><text>1</text></inscription></arc>
+    <!-- From (1,0) you can reach (0,1) and back forever; never dead. Also (1,1) reachable? No.
+         Add a self-loop: t3 adds a token to p1 without consuming (for small demo of |reach|>2). -->
+    <transition id="t3"><name><text>create_p1</text></name></transition>
+    <arc id="a5" source="t3" target="p1"><inscription><text>1</text></inscription></arc>
+    <!-- Because 1-safe, create_p1 only fires when p1=0, giving (1,1) which is max for c=[1,1] -->
+  </net>
+</pnml>
